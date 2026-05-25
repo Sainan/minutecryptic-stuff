@@ -1,4 +1,4 @@
-## Daily Puzzle
+## Daily Clues
 - `/api/daily_puzzle/id/:id`
 - `/api/daily_puzzle/date/:date`
 - `/api/daily_puzzle/today?tz=:tz` (example values for `tz`: `Europe/Berlin`, `Pacific/Kiritimati`, `Pacific/Tahiti`)
@@ -10,15 +10,15 @@ When solving a daily puzzle while logged in, it sends a POST to `/api/daily_solv
 ```
 Alongside the supabase auth token cookie.
 
-## Courses
-- `/api/course/progress`
-
 ## Minis
 - `/api/v2/minis?filter=ALL&limit=7&includeSolves=false`
 - `/api/v2/minis/featured-clue`
 
-## Puzzles (whatever that means)
-- `/api/v2/puzzles` (TODO: figure out what query parameters it wants)
+## Puzzles (combined feed of daily clues and minis)
+- `/api/v2/puzzles?type=:type&tz=:tz&limit=20&filter=all&sort=newest` (`tz` as above. `type` can be `minis`, `clues`, or `for_you` for both.)
+
+## Courses
+- `/api/course/progress`
 
 ## Donations to Alzheimer Research
 - `/api/v2/donations`
